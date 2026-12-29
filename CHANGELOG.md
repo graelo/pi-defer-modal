@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-29
+
 ### Changed
 
 - Upgrade `@graelo/pi-ext-config` to `^0.3.0`. Configuration now lives under
