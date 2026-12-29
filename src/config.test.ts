@@ -17,6 +17,7 @@ import {
   DEFAULT_CONFIG,
   hasDeferCap,
   loadConfigWithTrust,
+  loadGlobalConfig,
 } from "./config";
 
 // Create mock contexts
@@ -113,7 +114,7 @@ test("ConfigStore.getStatusText returns statusText from config", () => {
 test("loadConfigWithTrust includes project config when project is trusted", () => {
   const root = mkdtempSync(join(tmpdir(), "pi-defer-modal-trusted-"));
   const agentDir = join(root, "agent");
-  const projectConfigDir = join(root, ".pi", "extensions", "pi-defer-modal");
+  const projectConfigDir = join(root, ".pi", "extension-config", "pi-defer-modal");
   const previousAgentDir = process.env.PI_CODING_AGENT_DIR;
 
   try {
@@ -136,8 +137,8 @@ test("loadConfigWithTrust includes project config when project is trusted", () =
 test("loadConfigWithTrust keeps global config available but ignores project config when untrusted", () => {
   const root = mkdtempSync(join(tmpdir(), "pi-defer-modal-untrusted-"));
   const agentDir = join(root, "agent");
-  const globalConfigDir = join(agentDir, "extensions", "pi-defer-modal");
-  const projectConfigDir = join(root, ".pi", "extensions", "pi-defer-modal");
+  const globalConfigDir = join(agentDir, "extension-config", "pi-defer-modal");
+  const projectConfigDir = join(root, ".pi", "extension-config", "pi-defer-modal");
   const previousAgentDir = process.env.PI_CODING_AGENT_DIR;
 
   try {
@@ -157,15 +158,35 @@ test("loadConfigWithTrust keeps global config available but ignores project conf
   }
 });
 
+test("loadGlobalConfig reads a flat JSON file with JSONC syntax", () => {
+  const root = mkdtempSync(join(tmpdir(), "pi-defer-modal-jsonc-"));
+  const agentDir = join(root, "agent");
+  const globalConfigDir = join(agentDir, "extension-config");
+
+  try {
+    mkdirSync(globalConfigDir, { recursive: true });
+    writeFileSync(
+      join(globalConfigDir, "pi-defer-modal.json"),
+      '{ // JSONC comments and trailing commas are accepted.\n"enabled": true, "quietMs": 1501,\n}',
+    );
+
+    const result = loadGlobalConfig({ agentDir });
+    assert.equal(result.config.enabled, true);
+    assert.equal(result.config.quietMs, 1501);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("ConfigStore.reload without a session context does not load project config", () => {
   const root = mkdtempSync(join(tmpdir(), "pi-defer-modal-no-context-"));
   const previousAgentDir = process.env.PI_CODING_AGENT_DIR;
 
   try {
     mkdirSync(join(root, ".git", "placeholder"), { recursive: true });
-    mkdirSync(join(root, ".pi", "extensions", "pi-defer-modal"), { recursive: true });
+    mkdirSync(join(root, ".pi", "extension-config", "pi-defer-modal"), { recursive: true });
     writeFileSync(
-      join(root, ".pi", "extensions", "pi-defer-modal", "config.json"),
+      join(root, ".pi", "extension-config", "pi-defer-modal", "config.json"),
       JSON.stringify({ enabled: true }),
     );
     process.env.PI_CODING_AGENT_DIR = join(root, "agent");

@@ -57,8 +57,8 @@ function withConfigFiles(
 ): Promise<void> {
   const root = mkdtempSync(join(tmpdir(), "pi-defer-modal-extension-"));
   const agentDir = join(root, "agent");
-  const globalConfigDir = join(agentDir, "extensions", "pi-defer-modal");
-  const projectConfigDir = join(root, ".pi", "extensions", "pi-defer-modal");
+  const globalConfigDir = join(agentDir, "extension-config", "pi-defer-modal");
+  const projectConfigDir = join(root, ".pi", "extension-config", "pi-defer-modal");
   const previousAgentDir = process.env.PI_CODING_AGENT_DIR;
 
   mkdirSync(join(root, ".git"));

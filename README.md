@@ -47,9 +47,10 @@ pi install npm:@graelo/pi-defer-modal
 
 ## Configuration
 
-Create a `config.json` file in the extension directory:
+Create `pi-defer-modal.jsonc` in `<agent-dir>/extension-config/` (or
+`pi-defer-modal/config.jsonc` in that directory):
 
-```json
+```jsonc
 {
   "enabled": true,
   "modalTypes": ["select", "confirm", "input", "custom"],
@@ -86,13 +87,18 @@ however long it takes for you to pause typing), set `maxDeferMs` to `null`:
 ### Configuration Locations
 
 Configuration is resolved by
-[`@graelo/pi-ext-config@^0.2.0`](https://www.npmjs.com/package/@graelo/pi-ext-config),
-which checks these locations in order of priority (first found wins):
+[`@graelo/pi-ext-config@^0.3.0`](https://www.npmjs.com/package/@graelo/pi-ext-config).
+Project candidates under `<git-root>/.pi/extension-config/` are checked before
+global candidates under `<agent-dir>/extension-config/`. Within each tier, these
+paths are checked in order (first readable file wins):
 
-1. **Repository root**: `<git-root>/.pi/extensions/pi-defer-modal/config.json`
-    (only when the project is trusted)
-2. **Agent directory**: `<agent-dir>/extensions/pi-defer-modal/config.json`
-    (always available)
+1. `pi-defer-modal/config.jsonc`
+2. `pi-defer-modal/config.json`
+3. `pi-defer-modal.jsonc`
+4. `pi-defer-modal.json`
+
+Both `.jsonc` and `.json` files accept JSONC comments and trailing commas. The
+old `extensions/pi-defer-modal/config.json` locations are no longer read.
 
 The git root is found by walking up from the current working directory until a
 `.git` marker is encountered (a directory in a normal clone, a file in worktrees
@@ -101,9 +107,9 @@ subdirectory of your repository you run Pi from. The agent directory defaults to
 Pi's own `getAgentDir()`, which honors `PI_CODING_AGENT_DIR` and expands a
 leading `~`.
 
-**Project Trust**: Project-tier configuration (location 1) is only considered
-when `ctx.isProjectTrusted()` returns `true`. This ensures that untrusted
-projects cannot override your global configuration. Global configuration remains
+**Project Trust**: Project-tier configuration is only considered when
+`ctx.isProjectTrusted()` returns `true`. This ensures that untrusted projects
+cannot override your global configuration. Global configuration remains
 available regardless of project trust status.
 
 ## Commands
@@ -126,7 +132,7 @@ Show the current configuration.
 
 ### `/defer-modal-reload`
 
-Reload configuration from file (useful after editing config.json).
+Reload configuration from file (useful after editing your config file).
 
 ```text
 /defer-modal-reload
@@ -167,8 +173,8 @@ just like un-wrapped `select`/`confirm`/`input` would.
 ## Compatibility
 
 - Works with Pi v0.2.0 and later, including Pi 1.0.x
-- Requires `@graelo/pi-ext-config@^0.2.0` or later for trust-aware config
-    resolution
+- Requires `@graelo/pi-ext-config@^0.3.0` or later for trust-aware config
+    resolution and the `extension-config/` locations
 - Compatible with all extensions that use standard UI modal methods
 - No changes required to existing extensions
 
