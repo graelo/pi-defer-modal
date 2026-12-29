@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Add `schema.json` for editor completion and validation of extension
+  configuration.
+
 ## [0.4.0] - 2026-12-29
 
 ### Changed

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/graelo/pi-defer-modal/main/schema.json",
+  "title": "pi-defer-modal configuration",
+  "description": "Configuration for the pi-defer-modal Pi extension. All properties are optional; omitted values use the extension defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "URI of the JSON Schema used to validate this configuration file.",
+      "type": "string"
+    },
+    "enabled": {
+      "description": "Enable or disable modal deferral while typing.",
+      "type": "boolean",
+      "default": false
+    },
+    "modalTypes": {
+      "description": "Modal types to defer while typing.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["select", "confirm", "input", "custom"]
+      },
+      "uniqueItems": true,
+      "default": ["select", "confirm", "input", "custom"]
+    },
+    "quietMs": {
+      "description": "Milliseconds of inactivity after the last keystroke before deferred modals appear.",
+      "type": "number",
+      "minimum": 0,
+      "default": 1500
+    },
+    "maxDeferMs": {
+      "description": "Maximum total deferral time in milliseconds. Set to null or a non-positive number to disable the cap.",
+      "type": ["number", "null"],
+      "default": 30000
+    },
+    "showStatusIndicator": {
+      "description": "Show a status indicator while modals are being deferred.",
+      "type": "boolean",
+      "default": true
+    },
+    "statusText": {
+      "description": "Text to show in the pending-modal status indicator.",
+      "type": "string",
+      "default": "⏸ modal pending — pause to review"
+    },
+    "debug": {
+      "description": "Show diagnostic notifications for extension lifecycle and configuration.",
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

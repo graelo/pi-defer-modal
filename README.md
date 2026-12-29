@@ -48,10 +48,14 @@ pi install npm:@graelo/pi-defer-modal
 ## Configuration
 
 Create `pi-defer-modal.jsonc` in `<agent-dir>/extension-config/` (or
-`pi-defer-modal/config.jsonc` in that directory):
+`pi-defer-modal/config.jsonc` in that directory), where `<agent-dir>` is Pi's
+agent directory. Include only the settings you want to override; omitted
+settings use the defaults below. The optional `$schema` property enables editor
+completion and validation:
 
 ```jsonc
 {
+  "$schema": "https://raw.githubusercontent.com/graelo/pi-defer-modal/main/schema.json",
   "enabled": true,
   "modalTypes": ["select", "confirm", "input", "custom"],
   "quietMs": 1500,
@@ -66,16 +70,18 @@ Create `pi-defer-modal.jsonc` in `<agent-dir>/extension-config/` (or
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
+| `$schema` | string | — | Optional schema URI for editor validation; ignored at runtime |
 | `enabled` | boolean | `false` | Enable or disable modal deferral |
 | `modalTypes` | string[] | `["select", "confirm", "input", "custom"]` | Which modal types to defer |
 | `quietMs` | number | `1500` | Milliseconds of inactivity before showing deferred modals |
-| `maxDeferMs` | number \| null | `30000` | Maximum time to defer a modal (prevents hanging). Set to `null` or `0` to disable the cap entirely |
+| `maxDeferMs` | number \| null | `30000` | Maximum time to defer a modal (prevents hanging). Set to `null` or a non-positive number to disable the cap |
 | `showStatusIndicator` | boolean | `true` | Show a status indicator when modals are deferred |
 | `statusText` | string | `"⏸ modal pending — pause to review"` | Text to show in the status indicator |
 | `debug` | boolean | `false` | Show extension diagnostic notifications |
 
 To disable the total deferral timer entirely (so a deferred modal waits
-however long it takes for you to pause typing), set `maxDeferMs` to `null`:
+however long it takes for you to pause typing), set `maxDeferMs` to `null` or
+any non-positive number:
 
 ```json
 {
@@ -83,6 +89,12 @@ however long it takes for you to pause typing), set `maxDeferMs` to `null`:
   "maxDeferMs": null
 }
 ```
+
+### JSON Schema
+
+The repository includes [`schema.json`](schema.json) for editor completion and
+validation. The `$schema` property in the example above points to the version
+on `main`; the extension ignores this property at runtime.
 
 ### Configuration Locations
 
