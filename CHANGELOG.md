@@ -3,16 +3,20 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 ### Changed
 
 - Upgrade `@graelo/pi-ext-config` to `^0.3.0`. Configuration now lives under
-  `.pi/extension-config/` (project) and `<agent-dir>/extension-config/` (global),
-  with nested or flat JSON/JSONC filenames. Legacy `extensions/` config files are
-  no longer read.
+  `.pi/extension-config/` (project) and `<agent-dir>/extension-config/`
+  (global), with nested or flat JSON/JSONC filenames. Legacy `extensions/`
+  config files are no longer read; move existing configuration to the new
+  location.
+- Refresh development dependencies: `@earendil-works/pi-coding-agent` to
+  `^1.12.0`, `@types/node` to `^22.20.8`, and `tsx` to `^4.23.18`.
 
 ## [0.3.0] - 2026-11-06
 
